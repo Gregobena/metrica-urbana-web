@@ -12,7 +12,6 @@ CLAVE_SESION = os.environ["CLAVE_SESION"]
 # Más adelante conviene moverla a una variable de entorno y usar un
 # usuario de Mongo de solo lectura.
 # ---------------------------------------------------------------------
-MONGO_URI = "mongodb+srv://pc_grego:8s8X2sj6cFxEXgt7@metrica.9fsxkgg.mongodb.net/metrica_urbana?retryWrites=true&w=majority"
 MONGO_DB = "metrica_urbana"
 COLECCION_INMUEBLES = "inmuebles"
 COLECCION_CENSOS = "censos"
