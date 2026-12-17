@@ -2,6 +2,9 @@
 Configuración general de la web de Métrica Urbana.
 Todo lo que haya que cambiar "a mano" está acá.
 """
+import os
+MONGO_URI = os.environ["MONGO_URI"]
+CLAVE_SESION = os.environ["CLAVE_SESION"]
 
 # ---------------------------------------------------------------------
 # MongoDB
