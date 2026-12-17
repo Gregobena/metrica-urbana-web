@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa Buscador · Métrica Urbana</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+  <link rel="stylesheet" href="/static/vendor/maplibre/maplibre-gl.css">
+  <script src="/static/vendor/maplibre/maplibre-gl.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="lateral" id="lateral"></aside>
+  <main class="contenido">
+    <h1>🔍 Mapa Buscador</h1>
+    <p class="bajada">Hacé clic en el mapa para mover el radio de búsqueda. Clic sobre una propiedad para ver su ficha y abrir el aviso en ZonaProp.</p>
+
+    <div class="tarjeta">
+      <div class="controles">
+        <label>Ambientes
+          <span class="checks-linea" id="ambientes"></span>
+        </label>
+        <label>Metros cuadrados aproximados
+          <input type="number" id="m2" min="10" max="5000" step="5" placeholder="Ej: 100" style="width:150px">
+        </label>
+        <span class="nota" id="m2-rango"></span>
+      </div>
+      <div class="controles">
+        <label>Radio de búsqueda: <span id="radio-txt">200</span> m
+          <input type="range" id="radio" min="100" max="3000" step="50" value="200" style="width:260px">
+        </label>
+        <label>Punto central (lat, lon: podés pegarlo de Google Maps)
+          <input type="text" id="coords" style="width:260px">
+        </label>
+        <label>Fondo del mapa <select id="estilo"></select></label>
+      </div>
+      <p class="nota" id="coords-error" hidden>⚠️ Ingresá "lat, lon" válidos dentro de La Plata (ej: -34.9214, -57.9545).</p>
+
+      <div id="mapa" style="height:540px"></div>
+      <p class="nota" id="resumen-busqueda"></p>
+    </div>
+
+    <div id="resultados">
+      <div class="tarjeta">
+        <h3>Propiedades en el radio</h3>
+        <div class="tabla-scroll"><table class="tabla" id="tabla"></table></div>
+        <div class="controles" style="margin-top:10px"><button id="ver-todas" type="button" class="secundario" hidden></button></div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Análisis de las propiedades en la zona</h3>
+        <div class="metricas" id="metricas" style="grid-template-columns:repeat(3,1fr)"></div>
+        <p class="nota" id="nota-analisis"></p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/static/comun.js"></script>
+<script src="/static/buscador.js"></script>
+</body>
+</html>

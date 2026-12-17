@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa General · Métrica Urbana</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+  <link rel="stylesheet" href="/static/vendor/maplibre/maplibre-gl.css">
+  <script src="/static/vendor/maplibre/maplibre-gl.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="lateral" id="lateral"></aside>
+  <main class="contenido">
+    <h1>🗺️ Mapa General</h1>
+    <p class="bajada" id="bajada">Cargando propiedades...</p>
+
+    <div class="metricas" id="metricas"></div>
+
+    <div class="tarjeta">
+      <div class="controles">
+        <label>Antigüedad <select id="f-ant" multiple class="multi"></select></label>
+        <label>Inmobiliaria
+          <input type="text" id="f-inmo" list="inmo-lista" placeholder="Escribí el nombre..." style="width:280px">
+          <datalist id="inmo-lista"></datalist>
+        </label>
+        <button id="limpiar" type="button" class="secundario">Limpiar selección</button>
+      </div>
+      <p class="nota">Antigüedad e inmobiliaria: Ctrl + click para elegir varias. Sin nada elegido se muestran todas.</p>
+
+      <div class="controles">
+        <label>Color del punto
+          <select id="color-por"><option>Precio por m²</option><option>Interés (visitas por día)</option></select>
+        </label>
+        <label>Tamaño del punto
+          <select id="tam-por"><option>Superficie total</option><option>Precio total</option><option>Visitas</option><option>Fijo</option></select>
+        </label>
+        <label>Fondo del mapa <select id="estilo"></select></label>
+      </div>
+
+      <div class="leyenda" id="leyenda"></div>
+      <div id="mapa"></div>
+      <p class="nota" id="nota-mapa"></p>
+    </div>
+  </main>
+</div>
+<script src="/static/comun.js"></script>
+<script src="/static/mapa.js"></script>
+</body>
+</html>

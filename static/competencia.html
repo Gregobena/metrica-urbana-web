@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Competencia · Métrica Urbana</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+  <script src="/static/vendor/plotly.min.js" charset="utf-8"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="lateral" id="lateral"></aside>
+  <main class="contenido">
+    <h1>Competencia</h1>
+    <p class="bajada">Cómo se reparte el mercado entre las inmobiliarias de La Plata.</p>
+
+    <h2>Mercado completo</h2>
+    <div class="tarjeta">
+      <details class="excluir">
+        <summary>Inmobiliarias sin contar</summary>
+        <p class="nota">Tildá las inmobiliarias que quieras sacar de esta sección.</p>
+        <div class="checks" id="excluir"></div>
+      </details>
+      <p class="nota" id="excluidas-txt"></p>
+    </div>
+
+    <div class="tarjeta" id="sec-totales">
+      <h3>Gráfico principal con totales</h3>
+      <div class="controles">
+        <label>Tipo de información <select id="tot-variable"></select></label>
+      </div>
+      <p class="nota" id="tot-nota"></p>
+      <div class="dos-col">
+        <div id="tot-torta"></div>
+        <div id="tot-barras"></div>
+      </div>
+    </div>
+
+    <div class="tarjeta" id="sec-promedios">
+      <h3>Gráfico principal con promedios</h3>
+      <div class="controles">
+        <label>Tipo de información <select id="prom-variable"></select></label>
+        <label>Mínimo de avisos <input type="number" id="prom-min" min="1" step="1" style="width:90px"></label>
+      </div>
+      <p class="nota" id="prom-nota"></p>
+      <div id="prom-barras"></div>
+    </div>
+
+    <div class="tarjeta" id="sec-comparativa">
+      <h3>Gráfico comparativo</h3>
+      <div class="controles">
+        <label>Variable a comparar <select id="comp-variable"></select></label>
+      </div>
+      <p class="nota" id="comp-prom"></p>
+      <div class="dos-col">
+        <div><b>Top 5: valores más altos</b><table class="tabla" id="comp-altos"></table></div>
+        <div><b>Top 5: valores más bajos</b><table class="tabla" id="comp-bajos"></table></div>
+      </div>
+    </div>
+
+
+    <h2>Análisis específico</h2>
+    <div class="tarjeta">
+      <div class="controles">
+        <label>Inmobiliaria
+          <input type="text" id="inmo-buscar" list="inmo-lista" placeholder="Escribí el nombre..." style="width:320px">
+          <datalist id="inmo-lista"></datalist>
+        </label>
+      </div>
+      <div id="inmo-vacio" class="aviso">Elegí una inmobiliaria para ver su análisis.</div>
+      <div id="inmo-contenido" hidden>
+        <div class="metricas" id="inmo-metricas"></div>
+        <h3>Gráficos de la inmobiliaria</h3>
+        <div class="controles">
+          <label>Variable <select id="inmo-variable"></select></label>
+          <label>Tipo de gráfico <select id="inmo-tipo"><option>Barras</option><option>Torta</option></select></label>
+        </div>
+        <div id="inmo-grafico"></div>
+        <p class="nota" id="inmo-nota"></p>
+        <h3 style="margin-top:20px">Comparación con el promedio del mercado</h3>
+        <table class="tabla" id="inmo-tabla"></table>
+        <p class="nota">Verde: por encima del promedio. Rojo: por debajo. El promedio es entre inmobiliarias que tienen datos en esa variable.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/static/comun.js"></script>
+<script src="/static/competencia.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Métrica Urbana · Ingresar</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+  <div class="login-fondo">
+    <form class="login-caja" method="post" action="/login">
+      <h1>Métrica Urbana</h1>
+      <p>Mercado inmobiliario de La Plata</p>
+      <div id="error" class="error" hidden>Usuario o contraseña incorrectos.</div>
+      <label for="usuario">Usuario</label>
+      <input id="usuario" name="usuario" autocomplete="username" required autofocus>
+      <label for="contrasena">Contraseña</label>
+      <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+      <button type="submit">Ingresar</button>
+    </form>
+  </div>
+  <script>
+    if (new URLSearchParams(location.search).has("error")) document.getElementById("error").hidden = false;
+  </script>
+</body>
+</html>

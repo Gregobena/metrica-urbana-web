@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Análisis por Zona · Métrica Urbana</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+  <script src="/static/vendor/plotly.min.js" charset="utf-8"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="lateral" id="lateral"></aside>
+  <main class="contenido">
+    <h1>📍 Análisis por Zona</h1>
+
+    <div class="tarjeta selector-zona">
+      <h3>Elegí la zona que querés analizar</h3>
+      <select id="zona"></select>
+      <p class="nota" id="zona-resumen"></p>
+    </div>
+    <div id="error" class="aviso" hidden></div>
+
+    <div id="contenido">
+      <div class="tarjeta">
+        <h3>1. Demográficas</h3>
+        <p class="nota">Cómo se reparten las edades en la zona (% sobre el total de habitantes).</p>
+        <div id="g-edades"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>2. Cómo se ubica la zona frente al resto</h3>
+        <p class="nota">Las 5 zonas con mayor valor. Si la zona elegida no está entre ellas, aparece como sexta barra (naranja) con su puesto en el ranking.</p>
+        <div id="g-top5"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>3. Cobertura de salud</h3>
+        <p class="nota">Qué % de la población tiene cada tipo de cobertura.</p>
+        <div id="g-salud"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>4. Indicadores de la zona</h3>
+        <p class="nota">Cada valor se compara con el resto de las zonas: debajo del Q1 es bajo, entre Q1 y Q3 es medio y por encima del Q3 es alto. Los indicadores de avisos respetan el filtro de tipo.</p>
+        <div class="metricas" id="indicadores" style="margin-top:12px"></div>
+      </div>
+
+      <div class="dos-col">
+        <div class="tarjeta">
+          <h3>5. Top 5 inmobiliarias de la zona</h3>
+          <p class="nota" id="inmo-nota"></p>
+          <div id="g-inmo"></div>
+        </div>
+        <div class="tarjeta">
+          <h3>6. Tipos de inmueble en la zona</h3>
+          <p class="nota">Este gráfico no usa el filtro de tipo: muestra todos los tipos.</p>
+          <div id="g-tipos"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta" id="sec-ranking">
+      <h3>7. Comparación de los top globales</h3>
+      <p class="nota">Esta sección no usa la zona elegida arriba: compara todas las zonas entre sí (respeta el filtro de tipo). Las zonas con valor cero no entran en el ranking.</p>
+      <div class="controles"><label>Variable a comparar <select id="variable-global"></select></label></div>
+      <div class="dos-col">
+        <div><b>🔝 Top 5 con más</b><div id="g-mas"></div></div>
+        <div><b>🔻 Top 5 con menos</b><div id="g-menos"></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/static/comun.js"></script>
+<script src="/static/zona.js"></script>
+</body>
+</html>

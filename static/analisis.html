@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Análisis General · Métrica Urbana</title>
+  <link rel="stylesheet" href="/static/estilo.css">
+  <script src="/static/vendor/plotly.min.js" charset="utf-8"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="lateral" id="lateral"></aside>
+  <main class="contenido">
+    <h1>📊 Análisis General</h1>
+    <p class="bajada" id="bajada">Precios del mercado según antigüedad y ambientes.</p>
+
+    <div class="tarjeta" id="sec-matriz">
+      <h3>Precio por m² según antigüedad y ambientes</h3>
+      <div class="controles">
+        <label style="flex-direction:row;align-items:center;gap:6px">
+          <input type="checkbox" id="detallado"> Mostrar usados en específico (por rango de edad)
+        </label>
+      </div>
+      <div id="matriz"></div>
+      <p class="nota">Cada celda: USD/m² promedio y cantidad de unidades. La barra muestra el rango de precios del inmueble
+        (del 20% más barato al 20% más caro) y el punto marca la mediana.</p>
+    </div>
+
+    <div class="tarjeta" id="sec-rangos">
+      <h3>Comparación de rangos de precios</h3>
+      <p class="nota">Se descartaron las propiedades con valores extremos (el 20% más barato y el 20% más caro) para mostrar información más real.</p>
+      <div id="rangos"></div>
+    </div>
+
+    <div class="tarjeta" id="sec-dispersion">
+      <h3>Precio según característica</h3>
+      <div class="controles">
+        <label>Ver el precio según <select id="disp-eje">
+          <option>M2 totales</option><option>Antigüedad</option><option>Ambientes</option><option>Baños</option>
+        </select></label>
+        <label style="flex-direction:row;align-items:center;gap:6px">
+          <input type="checkbox" id="disp-extremos" checked> Ocultar valores extremos (1% más alto)
+        </label>
+      </div>
+      <div id="disp-grafico"></div>
+      <p class="nota" id="disp-nota"></p>
+    </div>
+
+    <div class="tarjeta" id="sec-cocheras">
+      <h3>Impacto de la cochera en el precio</h3>
+      <div class="metricas" id="coch-metricas"></div>
+      <div id="coch-grafico"></div>
+    </div>
+  </main>
+</div>
+<script src="/static/comun.js"></script>
+<script src="/static/analisis.js"></script>
+</body>
+</html>
